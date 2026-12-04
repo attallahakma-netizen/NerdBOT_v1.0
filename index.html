@@ -368,11 +368,13 @@ async function sendMessage(text){
   hideTyping();
   addMessage("bot", String(reply));
 
- }catch(error){
+}catch(error){
   hideTyping();
   addMessage("bot",
-   "Ugh... my brain crashed. 🤓 Please try again in a moment."
+   "ERROR: " + error.message
   );
+  console.error("NerdBOT error:", error);
+}
   console.error("NerdBOT error:", error);
  }finally{
   busy = false;
