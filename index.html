@@ -1,410 +1,326 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NerdBOT</title>
-<link rel="icon" href="https://static.thenounproject.com/png/100096-200.png">
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#f7f8fa;
- color:#202124;
- font-family:Arial,Helvetica,sans-serif;
+body{margin:0;background:#fff;color:#222;font:14px Arial,Helvetica,sans-serif}
+a{color:#1769aa;text-decoration:none}
+a:hover{text-decoration:underline}
+.bluebar{height:42px;background:#1675b9;border-top:5px solid #07558f}
+nav{
+ height:38px;background:#eaf4fb;border-bottom:1px solid #c7dceb;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 max(16px,calc((100% - 1000px)/2));
+ color:#1769aa;font-size:12px
 }
-header{
- height:65px;
- background:white;
- border-bottom:1px solid #e6e8eb;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 7%;
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#1769aa}
+.page{width:min(900px,96%);margin:0 auto}
+.brand{
+ text-align:center;padding:27px 0 8px;position:relative
 }
-.logo-area{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;object-fit:contain}
-.brand{font-size:23px;font-weight:700;letter-spacing:-.7px}
-.header-right{font-size:13px;color:#777}
-main{
- width:min(900px,94%);
- margin:30px auto;
+.brand h1{
+ margin:0;font-size:58px;letter-spacing:-4px;
+ font-weight:bold;color:#1675b9;line-height:1.1
 }
-.intro{text-align:center;margin:25px 0 28px}
-.intro h1{font-size:30px;margin:0 0 8px}
-.intro p{color:#777;font-size:14px;margin:0}
-.chatbox{
- background:white;
- border:1px solid #e5e7eb;
- border-radius:12px;
- overflow:hidden;
- box-shadow:0 3px 15px rgba(0,0,0,.035);
+.brand h1 span:nth-child(1){color:#1675b9}
+.brand h1 span:nth-child(2){color:#1675b9}
+.brand h1 span:nth-child(3){color:#1675b9}
+.brand h1 span:nth-child(4){color:#1675b9}
+.brand h1 span:nth-child(5){color:#1675b9}
+.brand h1 span:nth-child(6){color:#269c63}
+.brand h1 span:nth-child(7){color:#e2b52c}
+.brand h1 span:nth-child(8){color:#e47735}
+.brand .subtitle{font-size:12px;color:#888;margin-top:7px}
+.chat-shell{
+ width:min(720px,100%);margin:15px auto 0;
+ border:1px solid #a9cce2;background:#fff;
 }
-.chat-header{
- height:58px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 18px;
- border-bottom:1px solid #eee;
+.chat-title{
+ padding:9px 12px;background:#eaf4fb;
+ color:#235b80;border-bottom:1px solid #c6ddeb;
+ font-size:12px;display:flex;justify-content:space-between
 }
-.bot-info{display:flex;align-items:center;gap:10px}
-.avatar{
- width:34px;height:34px;border-radius:50%;
- background:#e9f2ff;
- display:flex;align-items:center;justify-content:center;
- font-size:19px;
+#conversation{
+ height:390px;overflow-y:auto;padding:16px 18px;
+ background:#fff;display:flex;flex-direction:column;gap:11px
 }
-.bot-name{font-weight:bold;font-size:14px}
-.online{font-size:11px;color:#28a36a;margin-top:3px}
-.online:before{
- content:"";display:inline-block;
- width:7px;height:7px;border-radius:50%;
- background:#28a36a;margin-right:5px;
+.turn{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.turn .who{font-weight:bold;color:#1769aa;margin-right:5px}
+.turn.user .who{color:#333}
+.turn.bot .who{color:#1769aa}
+.typing{color:#888;font-style:italic;font-size:13px}
+.input-area{border-top:1px solid #c6ddeb;padding:13px;background:#f7fbfe}
+.input-row{display:flex;gap:7px}
+#say{
+ flex:1;min-width:0;height:42px;padding:0 12px;
+ border:1px solid #83b6d8;background:#fff;
+ font-size:15px;outline:none
 }
-.header-actions button{
- border:0;background:transparent;color:#777;
- cursor:pointer;padding:8px;font-size:13px;
-}
-.header-actions button:hover{color:#222}
-#messages{
- height:440px;
- overflow-y:auto;
- padding:24px;
- display:flex;
- flex-direction:column;
- gap:20px;
- background:#fff;
-}
-.message{
- display:flex;
- gap:10px;
- max-width:85%;
- align-items:flex-start;
-}
-.message.user{align-self:flex-end;flex-direction:row-reverse}
-.message-avatar{
- width:30px;height:30px;flex-shrink:0;
- border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- background:#eaf2fc;font-size:16px;
-}
-.user .message-avatar{background:#eee}
-.message-content{min-width:0}
-.message-name{
- font-size:11px;color:#858585;margin:2px 0 6px;
-}
-.user .message-name{text-align:right}
-.message-text{
- font-size:14px;line-height:1.55;
- padding:11px 14px;
- border-radius:4px 13px 13px 13px;
- background:#f3f5f8;
- overflow-wrap:anywhere;
- white-space:pre-wrap;
-}
-.user .message-text{
- background:#e8f1ff;
- border-radius:13px 4px 13px 13px;
-}
-.typing{
- color:#999;font-size:13px;
- padding:4px 0 4px 40px;
-}
-.composer-area{
- border-top:1px solid #eee;
- padding:15px 18px;
- background:#fff;
-}
-.composer{
- display:flex;align-items:center;gap:10px;
- border:1px solid #dfe2e6;
- border-radius:10px;
- padding:5px;
- background:#fff;
-}
-#prompt{
- flex:1;min-width:0;
- border:0;outline:0;
- padding:11px 10px;
- font-size:14px;
- background:transparent;
- color:#222;
-}
+#say:focus{border-color:#1769aa;box-shadow:0 0 0 2px #d8edfb}
 #send{
- border:0;border-radius:8px;
- background:#2878d0;color:white;
- padding:11px 19px;
- font-weight:bold;font-size:13px;
- cursor:pointer;
+ width:44px;border:1px solid #1769aa;background:#e5f2fb;
+ color:#1769aa;font-size:19px;cursor:pointer
 }
-#send:hover{background:#1765b9}
-#send:disabled{opacity:.5;cursor:default}
-.composer-hint{
- text-align:center;font-size:11px;
- color:#aaa;margin-top:10px;
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.buttons button{
+ background:#dceefa;border:1px solid #a9cce2;
+ color:#174f75;padding:8px 13px;font-weight:bold;
+ cursor:pointer;font-size:12px
 }
-.footer{
- text-align:center;color:#aaa;
- font-size:11px;margin:20px 0;
+.buttons button:hover{background:#c8e5f7}
+.buttons button:disabled{opacity:.5;cursor:default}
+#extra{
+ display:none;border-top:1px solid #d6e6f0;
+ padding:10px 13px;color:#555;background:#fbfdff;
+ font-size:12px;line-height:1.5
+}
+#extra.show{display:block}
+#notice{
+ min-height:20px;padding:5px 2px 0;
+ color:#a04435;font-size:12px
+}
+.below{
+ width:min(720px,100%);margin:12px auto;
+ color:#777;font-size:11px;line-height:1.6;text-align:center
 }
 @media(max-width:600px){
- header{padding:0 15px}
- main{width:100%;margin:0 auto}
- .intro{margin:22px 10px}
- .intro h1{font-size:25px}
- .chatbox{border-radius:0;border-left:0;border-right:0}
- #messages{height:calc(100dvh - 260px);min-height:300px;padding:16px}
- .message{max-width:94%}
- .composer-area{padding:10px}
- .header-right{font-size:11px}
+ nav{padding:0 10px;height:auto;min-height:38px}
+ nav .links{gap:12px}
+ .brand{padding-top:23px}
+ .brand h1{font-size:46px}
+ #conversation{height:calc(100dvh - 345px);min-height:260px}
+ .chat-shell{margin-top:10px}
+ .buttons button{flex:1;padding:9px 5px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo-area">
-  <img class="logo"
-   src="https://static.thenounproject.com/png/100096-200.png"
-   alt="NerdBOT">
-  <span class="brand">NerdBOT</span>
+<div class="bluebar"></div>
+<nav>
+ <div class="links">
+  <a href="#" id="navHome">nerdbot</a>
+  <a href="#" id="navAbout">about</a>
+  <a href="#" id="navHistory">conversations</a>
  </div>
- <div class="header-right">An AI conversation experiment</div>
-</header>
-
-<main>
- <div class="intro">
-  <h1>Talk to NerdBOT.</h1>
-  <p>Start a conversation. See where it goes.</p>
+ <div class="links">
+  <a href="#" id="navClear">new chat</a>
  </div>
+</nav>
 
- <section class="chatbox">
-  <div class="chat-header">
-   <div class="bot-info">
-    <div class="avatar">🤓</div>
-    <div>
-     <div class="bot-name">NerdBOT</div>
-     <div class="online" id="status">Online</div>
+<div class="page">
+ <header class="brand">
+  <h1 aria-label="NerdBOT">
+   <span>n</span><span>e</span><span>r</span><span>d</span><span>B</span><span>O</span><span>T</span>
+  </h1>
+  <div class="subtitle">a conversation with NerdBOT</div>
+ </header>
+
+ <section class="chat-shell">
+  <div class="chat-title">
+   <span>conversation</span>
+   <span id="chatStatus">ready</span>
+  </div>
+  <div id="conversation" aria-live="polite"></div>
+  <div class="input-area">
+   <form id="chatForm">
+    <div class="input-row">
+     <input id="say" maxlength="2000" autocomplete="off"
+      placeholder="say to NerdBOT..." aria-label="Say to NerdBOT">
+     <button id="send" type="submit" title="Send">➜</button>
     </div>
-   </div>
-   <div class="header-actions">
-    <button id="newChat">New chat</button>
-    <button id="clearChat">Clear</button>
-   </div>
-  </div>
-
-  <div id="messages"></div>
-
-  <div class="composer-area">
-   <form class="composer" id="chatForm">
-    <input id="prompt" type="text"
-     placeholder="Talk to NerdBOT..."
-     autocomplete="off" maxlength="2000">
-    <button id="send" type="submit">Send</button>
+    <div class="buttons">
+     <button id="think" type="submit">think about it</button>
+     <button id="thinkForMe" type="button">think for me</button>
+     <button id="thoughts" type="button">thoughts so far</button>
+    </div>
    </form>
-   <div class="composer-hint">
-    Your conversation is automatically saved on this device.
-   </div>
+   <div id="notice" role="status"></div>
   </div>
+  <div id="extra"></div>
  </section>
 
- <div class="footer">NerdBOT · Just keep talking.</div>
-</main>
+ <div class="below">
+  NerdBOT is software, not a human. Avoid sharing private information.
+  <br>Conversation history is saved in this browser.
+ </div>
+</div>
 
 <script>
-const messagesEl = document.getElementById("messages");
-const form = document.getElementById("chatForm");
-const input = document.getElementById("prompt");
-const sendBtn = document.getElementById("send");
-const statusEl = document.getElementById("status");
+const KEY="nerdbot_clever_style_chat_v4";
+const MEM="nerdbot_clever_style_mem_v4";
+const conversation=document.getElementById("conversation");
+const form=document.getElementById("chatForm");
+const input=document.getElementById("say");
+const send=document.getElementById("send");
+const think=document.getElementById("think");
+const status=document.getElementById("chatStatus");
+const notice=document.getElementById("notice");
+const extra=document.getElementById("extra");
 
-const CHAT_KEY = "nerdbot_chat_v3";
-const MEMORY_KEY = "nerdbot_memories_v3";
+let history=[];
+let memories=[];
+let busy=false;
 
-let history = [];
-let memories = [];
-let busy = false;
+try{
+ history=JSON.parse(localStorage.getItem(KEY)||"[]");
+ memories=JSON.parse(localStorage.getItem(MEM)||"[]");
+ if(!Array.isArray(history))history=[];
+ if(!Array.isArray(memories))memories=[];
+}catch(e){history=[];memories=[]}
 
-try {
- history = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]");
- memories = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
- if (!Array.isArray(history)) history = [];
- if (!Array.isArray(memories)) memories = [];
-} catch(e) {
- history = [];
- memories = [];
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(history));
+ localStorage.setItem(MEM,JSON.stringify(memories));
 }
 
-function saveData(){
- localStorage.setItem(CHAT_KEY, JSON.stringify(history));
- localStorage.setItem(MEMORY_KEY, JSON.stringify(memories));
-}
-
-function addMessage(role, text, save=true){
- const item = document.createElement("div");
- item.className = "message " + (role === "user" ? "user" : "bot");
-
- const avatar = document.createElement("div");
- avatar.className = "message-avatar";
- avatar.textContent = role === "user" ? "🙂" : "🤓";
-
- const content = document.createElement("div");
- content.className = "message-content";
-
- const name = document.createElement("div");
- name.className = "message-name";
- name.textContent = role === "user" ? "You" : "NerdBOT";
-
- const words = document.createElement("div");
- words.className = "message-text";
- words.textContent = text;
-
- content.appendChild(name);
- content.appendChild(words);
- item.appendChild(avatar);
- item.appendChild(content);
- messagesEl.appendChild(item);
-
- messagesEl.scrollTop = messagesEl.scrollHeight;
-
- if(save){
-  history.push({role, text});
-  saveData();
+function draw(role,text,saveIt=true){
+ const row=document.createElement("div");
+ row.className="turn "+role;
+ const who=document.createElement("span");
+ who.className="who";
+ who.textContent=role==="user"?"You:":"NerdBOT:";
+ const msg=document.createElement("span");
+ msg.textContent=text;
+ row.append(who,msg);
+ conversation.appendChild(row);
+ conversation.scrollTop=conversation.scrollHeight;
+ if(saveIt){
+  history.push({role,text});
+  history=history.slice(-150);
+  save();
  }
 }
 
-function showWelcome(){
- messagesEl.innerHTML = "";
+function render(){
+ conversation.innerHTML="";
  if(history.length){
-  history.forEach(m => {
-   addMessage(m.role, m.text, false);
-  });
+  history.forEach(m=>draw(m.role,m.text,false));
  }else{
-  addMessage("bot", "Hey. I'm NerdBOT. What do you want?");
+  draw("bot","Hello. I'm NerdBOT. Say something.");
  }
 }
 
-function showTyping(){
- const el = document.createElement("div");
- el.id = "typing";
- el.className = "typing";
- el.textContent = "NerdBOT is thinking...";
- messagesEl.appendChild(el);
- messagesEl.scrollTop = messagesEl.scrollHeight;
+function setBusy(value){
+ busy=value;
+ send.disabled=value;
+ think.disabled=value;
+ document.getElementById("thinkForMe").disabled=value;
+ status.textContent=value?"thinking...":"ready";
 }
 
-function hideTyping(){
- const el = document.getElementById("typing");
- if(el) el.remove();
-}
-
-function rememberFromMessage(text){
- const lower = text.toLowerCase();
- const triggers = [
-  "my name is ",
-  "i am ",
-  "i like ",
-  "i love ",
-  "remember that ",
-  "aku suka ",
-  "namaku "
- ];
-
- if(triggers.some(t => lower.includes(t))){
-  memories.push(text);
-  memories = memories.slice(-40);
-  saveData();
+function addMemory(text){
+ const t=text.trim();
+ if(/^(remember|my name is|i am |i like |i love |aku suka|namaku)/i.test(t)){
+  memories.push(t);
+  memories=memories.slice(-50);
+  save();
  }
+}
+
+function showError(message){
+ notice.textContent=message;
 }
 
 async function sendMessage(text){
- if(busy || !text.trim()) return;
+ text=text.trim();
+ if(!text||busy)return;
+ notice.textContent="";
+ extra.classList.remove("show");
+ draw("user",text);
+ addMemory(text);
+ input.value="";
+ setBusy(true);
 
- busy = true;
- sendBtn.disabled = true;
- statusEl.textContent = "Thinking";
-
- addMessage("user", text);
- rememberFromMessage(text);
- input.value = "";
- showTyping();
+ const typing=document.createElement("div");
+ typing.className="typing";
+ typing.textContent="NerdBOT is thinking...";
+ conversation.appendChild(typing);
+ conversation.scrollTop=conversation.scrollHeight;
 
  try{
-  const response = await fetch("/api/chat", {
+  const response=await fetch("/api/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
     history:history.slice(-30),
     memories:memories.slice(-40),
-    personality:{
-     name:"NerdBOT",
-     style:"nerdy, awkward, sarcastic, funny, playful, curious",
-     behavior:"Act like a distinctive conversational character. Use natural casual language, remember conversation context, occasionally roast playfully, use dark humor responsibly, and vary responses. Never claim to be a real human."
-    }
+    message:text
    })
   });
 
-  let data;
-  try{
-   data = await response.json();
-  }catch(e){
-   throw new Error("The conversation server returned an invalid response.");
-  }
+  let data={};
+  try{data=await response.json()}catch(e){}
 
   if(!response.ok){
-   throw new Error(data.error || "The conversation server is unavailable.");
+   const code=data.code||("HTTP_"+response.status);
+   throw new Error((data.error||"Chat request failed")+" ["+code+"]");
   }
 
-  const reply = data.reply || data.response || data.text;
-
-  if(!reply){
-   throw new Error("NerdBOT couldn't create a reply.");
+  const reply=data.reply||data.response||data.text;
+  if(typeof reply!=="string"||!reply.trim()){
+   throw new Error("The server returned an empty reply [EMPTY_REPLY]");
   }
 
-  hideTyping();
-  addMessage("bot", String(reply));
-
-}catch(error){
-  hideTyping();
-  addMessage("bot",
-   "ERROR: " + error.message
-  );
-  console.error("NerdBOT error:", error);
-}
-  console.error("NerdBOT error:", error);
+  typing.remove();
+  draw("bot",reply.trim());
+ }catch(error){
+  typing.remove();
+  showError("NerdBOT couldn't reply: "+error.message);
+  console.error("NerdBOT request failed:",error);
  }finally{
-  busy = false;
-  sendBtn.disabled = false;
-  statusEl.textContent = "Online";
+  setBusy(false);
   input.focus();
  }
 }
 
-form.addEventListener("submit", function(e){
+form.addEventListener("submit",e=>{
  e.preventDefault();
  sendMessage(input.value);
 });
 
-document.getElementById("newChat").addEventListener("click", function(){
- if(busy) return;
- history = [];
- saveData();
- showWelcome();
+document.getElementById("thinkForMe").addEventListener("click",()=>{
+ if(!busy)sendMessage("Start a random interesting conversation with me.");
 });
 
-document.getElementById("clearChat").addEventListener("click", function(){
- if(busy) return;
- if(!confirm("Clear this conversation?")) return;
- history = [];
- saveData();
- showWelcome();
+document.getElementById("thoughts").addEventListener("click",()=>{
+ extra.classList.toggle("show");
+ if(extra.classList.contains("show")){
+  extra.textContent=history.length
+   ? "Messages in this conversation: "+history.length+". Saved memories: "+memories.length+"."
+   : "No conversation yet.";
+ }
 });
 
-showWelcome();
+function newChat(){
+ if(busy)return;
+ history=[];
+ save();
+ notice.textContent="";
+ extra.classList.remove("show");
+ render();
+}
+document.getElementById("navClear").addEventListener("click",e=>{
+ e.preventDefault();newChat();
+});
+document.getElementById("navHome").addEventListener("click",e=>{
+ e.preventDefault();conversation.scrollTop=0;
+});
+document.getElementById("navHistory").addEventListener("click",e=>{
+ e.preventDefault();
+ extra.classList.add("show");
+ extra.textContent="This browser has saved "+history.length+" messages in the current conversation.";
+});
+document.getElementById("navAbout").addEventListener("click",e=>{
+ e.preventDefault();
+ extra.classList.add("show");
+ extra.textContent="NerdBOT is an independent conversational AI project.";
+});
+render();
 </script>
 </body>
 </html>
