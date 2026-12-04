@@ -1,57 +1,215 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NerdBOT — awkwardly intelligent</title>
-<link rel="icon" type="image/png" href="https://static.thenounproject.com/png/100096-200.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NerdBOT</title>
 <style>
-:root{--blue:#3979ad;--line:#d9e0e7;--muted:#718096}
 *{box-sizing:border-box}
-body{margin:0;background:#edf1f5;color:#263442;font:15px/1.5 Arial,Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
-.app{width:min(780px,100%);height:min(820px,calc(100vh - 40px));min-height:560px;background:#fff;border:1px solid #d5dce4;border-radius:7px;box-shadow:0 5px 22px #26344218;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:12px;padding:13px 17px;background:#f8fafc;border-bottom:1px solid var(--line)}
-.avatar{width:42px;height:42px;background:#fff;border:1px solid #e0e5eb;border-radius:5px;display:grid;place-items:center;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:contain;padding:4px}
-h1{font-size:20px;margin:0;color:#263f59}.sub{color:var(--muted);font-size:12px}.status{margin-left:auto;color:#39865b;font-size:12px}
-.tools{display:flex;gap:7px;padding:9px 13px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
-button{border:1px solid #cbd5df;background:#f7f9fb;color:#34495e;border-radius:4px;padding:7px 10px;cursor:pointer;font-size:13px}
-button:hover{background:#edf4fa;border-color:#9db6cc}
-#chat{padding:20px 18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px;background:#fff}
-.msg{max-width:min(82%,620px);padding:10px 13px;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{align-self:flex-start;background:#f1f4f7;border:1px solid #e2e7ec;color:#293744}
-.user{align-self:flex-end;background:#eaf3fb;border:1px solid #d4e5f3;color:#244866}
-.who{font-size:10px;color:#748496;margin-bottom:3px;letter-spacing:.04em;text-transform:uppercase}
-.composer{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:#f8fafc}
-input{min-width:0;flex:1;background:#fff;border:1px solid #cbd5df;border-radius:4px;padding:11px 12px;color:#263442;font:inherit;outline:none}
-input:focus{border-color:#6d9fc8;box-shadow:0 0 0 2px #3979ad18}
-#send{background:#3979ad;border:1px solid #316b99;color:#fff;font-weight:600;padding:0 19px;border-radius:4px}
-#send:hover{background:#306b9b}
-#hint{color:#8995a2;font-size:11px;padding:0 14px 10px;background:#f8fafc}
-.typing{color:#778695;font-style:italic;font-size:13px}
-@media(max-width:600px){body{padding:0}.app{height:100vh;min-height:0;border-radius:0;border:0}.msg{max-width:92%}}
-</style></head>
-<body><main class="app">
-<header><div class="avatar"><img src="https://static.thenounproject.com/png/100096-200.png" alt="Logo NerdBOT"></div><div><h1>NerdBOT</h1><div class="sub">your socially awkward AI buddy</div></div><div class="status">● ONLINE</div></header>
-<div class="tools"><button id="remember">＋ Ingat pesan terakhir</button><button id="memory">🧠 Lihat ingatan</button><button id="clear">↻ Reset chat</button></div>
-<section id="chat" aria-live="polite"></section>
-<div id="hint">NerdBOT bisa mengingat catatan di browser ini. Ingatan tersimpan di perangkatmu.</div>
-<form class="composer" id="form"><input id="message" autocomplete="off" placeholder="Ketik sesuatu ke NerdBOT..." maxlength="2000"><button id="send">Kirim</button></form>
+body{
+ margin:0;background:#eee;color:#333;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:white;border-bottom:1px solid #ccc;
+ padding:15px 20px;display:flex;
+ align-items:center;gap:12px;
+}
+.logo{width:48px;height:48px;object-fit:contain}
+h2{margin:0;font-size:25px}
+small{color:#888}
+main{
+ max-width:900px;margin:auto;background:white;
+ min-height:calc(100vh - 80px);
+ display:flex;flex-direction:column;
+}
+#chat{
+ flex:1;padding:25px 20px;
+ overflow-y:auto;min-height:350px;
+}
+.message{
+ padding:9px 12px;margin-bottom:12px;
+ max-width:85%;border-radius:3px;
+ line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.bot{background:#f2f2f2;border:1px solid #ddd}
+.user{
+ background:#eaf3fa;border:1px solid #d5e3ed;
+ margin-left:auto;
+}
+.name{font-size:11px;color:#888;margin-bottom:3px}
+#typing{color:#888;font-style:italic}
+form{
+ display:flex;gap:8px;padding:15px;
+ background:#f5f5f5;border-top:1px solid #ccc;
+}
+input{
+ flex:1;min-width:0;padding:13px;
+ border:1px solid #aaa;border-radius:3px;
+ font-size:15px;
+}
+button{
+ cursor:pointer;border:1px solid #aaa;
+ border-radius:3px;padding:10px 15px;
+ background:#eee;color:#333;
+}
+#send{
+ background:#347ba9;color:white;
+ border-color:#28678f;font-weight:bold;
+}
+.controls{padding:8px 15px;border-top:1px solid #ddd}
+@media(max-width:500px){
+ #send{padding:10px}
+ .message{max-width:92%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <img class="logo"
+ src="https://static.thenounproject.com/png/100096-200.png">
+ <div>
+  <h2>NerdBOT</h2>
+  <small>Your awkward AI friend</small>
+ </div>
+</header>
+
+<main>
+ <section id="chat">
+  <div class="message bot">
+   <div class="name">NERDBOT</div>
+   H-hello! I'm NerdBOT. 🤓
+   Do you like computers?
+  </div>
+ </section>
+
+ <div class="controls">
+  <button onclick="showMemory()">My memories</button>
+  <button onclick="clearChat()">Clear conversation</button>
+ </div>
+
+ <form id="form">
+  <input id="input" placeholder="Say something to NerdBOT..."
+  autocomplete="off" required>
+  <button id="send">Think About It!</button>
+ </form>
 </main>
+
 <script>
-const $=s=>document.querySelector(s), chat=$("#chat");
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-let history=load("nerdbot_history",[]);
-let memories=load("nerdbot_memories",[]);
-let mood="netral";
-function save(){localStorage.setItem("nerdbot_history",JSON.stringify(history.slice(-60)));localStorage.setItem("nerdbot_memories",JSON.stringify(memories.slice(-40)))}
-function bubble(role,text){const el=document.createElement("div");el.className="msg "+(role==="user"?"user":"bot");const who=document.createElement("div");who.className="who";who.textContent=role==="user"?"KAMU":"🤓 NERDBOT · "+mood.toUpperCase();const body=document.createElement("div");body.textContent=text;el.append(who,body);chat.append(el);chat.scrollTop=chat.scrollHeight}
-function render(){chat.innerHTML="";if(!history.length)bubble("model","H-hai! Aku NerdBOT. 🤓 Aku suka sains, komputer, teori aneh, dan fakta random. Jadi... apa yang sedang ada di pikiranmu?");history.forEach(m=>bubble(m.role,m.text))}
-function detectMood(t){let s=t.toLowerCase();if(/makasih|terima kasih|keren|sayang|suka kamu|hebat/.test(s))return"malu";if(/bodoh|idiot|benci|diam|shut up/.test(s))return"kesal";if(/sedih|kecewa|nangis|sendiri/.test(s))return"empati";if(/lucu|haha|wkwk|😂/.test(s))return"senang";if(/takut|seram|aneh/.test(s))return"penasaran";return"netral"}
-async function send(text){if(!text.trim())return;history.push({role:"user",text});bubble("user",text);$("#message").value="";save();mood=detectMood(text);const wait=document.createElement("div");wait.className="typing";wait.textContent="🤓 NerdBOT sedang mengetik...";chat.append(wait);chat.scrollTop=chat.scrollHeight;$("#send").disabled=true;
-try{const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({history:history.slice(-24),memories:memories.slice(-30),mood})});const data=await res.json();if(!res.ok)throw Error(data.error||"Server error");const answer=data.reply||"E-eh... aku kehilangan kata-kata.";history.push({role:"model",text:answer});wait.remove();bubble("model",answer);save()}catch(e){wait.remove();const msg="Aduh, koneksi AI-ku bermasalah: "+e.message+". Pastikan GEMINI_API_KEY sudah dipasang di Cloudflare Pages.";bubble("model",msg)}finally{$("#send").disabled=false;$("#message").focus()}}
-$("#form").addEventListener("submit",e=>{e.preventDefault();send($("#message").value)});
-$("#remember").onclick=()=>{const last=[...history].reverse().find(m=>m.role==="user");if(!last){alert("Belum ada pesan untuk diingat.");return}if(!memories.includes(last.text)){memories.push(last.text);save()}alert("🤓 O-oke! Aku simpan di ingatanku: "+last.text)};
-$("#memory").onclick=()=>alert(memories.length?"🧠 INGATAN NERDBOT\n\n"+memories.map((m,i)=>(i+1)+". "+m).join("\n"):"Ingatan masih kosong. Gunakan tombol 'Ingat pesan terakhir'.");
-$("#clear").onclick=()=>{if(confirm("Hapus riwayat chat? Ingatan tersimpan tidak ikut dihapus.")){history=[];save();render()}};
+const chat=document.getElementById("chat");
+const input=document.getElementById("input");
+
+let history=JSON.parse(
+ localStorage.getItem("nerdbot_history")||"[]"
+);
+let memories=JSON.parse(
+ localStorage.getItem("nerdbot_memories")||"[]"
+);
+
+function save(){
+ localStorage.setItem(
+  "nerdbot_history",JSON.stringify(history)
+ );
+ localStorage.setItem(
+  "nerdbot_memories",JSON.stringify(memories)
+ );
+}
+
+function addMessage(role,text){
+ const box=document.createElement("div");
+ box.className="message "+(role==="user"?"user":"bot");
+
+ const name=document.createElement("div");
+ name.className="name";
+ name.textContent=role==="user"?"YOU":"NERDBOT";
+
+ const content=document.createElement("div");
+ content.textContent=text;
+
+ box.append(name,content);
+ chat.appendChild(box);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function render(){
+ chat.innerHTML="";
+ if(!history.length){
+  addMessage("model","H-hello! I'm NerdBOT. 🤓 Do you like computers?");
+ }else{
+  history.forEach(m=>addMessage(m.role,m.text));
+ }
+}
+
+document.getElementById("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const text=input.value.trim();
+ if(!text)return;
+
+ history.push({role:"user",text});
+ addMessage("user",text);
+ input.value="";
+ save();
+
+ const typing=document.createElement("p");
+ typing.id="typing";
+ typing.textContent="NerdBOT is thinking...";
+ chat.appendChild(typing);
+
+ const send=document.getElementById("send");
+ send.disabled=true;
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    history:history.slice(-20),
+    memories:memories
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"API request failed");
+  }
+
+  if(!data.reply)throw new Error("Empty AI response");
+
+  history.push({role:"model",text:data.reply});
+  save();
+
+  typing.remove();
+  addMessage("model",data.reply);
+
+ }catch(error){
+  typing.remove();
+  addMessage("model","Uh oh... something went wrong. "+error.message);
+ }finally{
+  send.disabled=false;
+  input.focus();
+ }
+});
+
+function showMemory(){
+ alert(memories.length?
+  memories.join("\n\n"):
+  "NerdBOT has no memories yet.");
+}
+
+function clearChat(){
+ if(confirm("Clear conversation?")){
+  history=[];
+  save();
+  render();
+ }
+}
+
 render();
-</script></body></html>
+</script>
+</body>
+</html>
